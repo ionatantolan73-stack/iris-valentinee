@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Irisuc 💜</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #ffd6f6, #ffb3ec, #ffc2f0, #e0aaff);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50% }
+    50% { background-position: 100% 50% }
+    100% { background-position: 0% 50% }
+}
+
+.flowers, .cats {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.9;
+}
+
+.flowers { top: 20px; left: 20px; }
+.cats { bottom: 20px; right: 20px; }
+
+.container {
+    background: rgba(255,255,255,0.97);
+    padding: 60px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    z-index: 10;
+    max-width: 420px;
+}
+
+h1 { color: #a64ac9; }
+h2 { color: #b83280; }
+p { color: #666; }
+
+button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    margin: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: linear-gradient(45deg,#b83280,#c471f5);
+    color: white;
+}
+
+#yes:hover { transform: scale(1.1); }
+
+#no {
+    background-color: #eee;
+    position: absolute;
+}
+
+.pulseHeart {
+    font-size: 60px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.finalImage {
+    width: 260px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flowers">🌸🌷🌸🌷🌸</div>
+<div class="cats">🐱💗🐱</div>
+
+<div class="container">
+    <h1>Irisuc 💜</h1>
+    <p>You make everything softer, warmer and happier ✨</p>
+    <h2>Do you want to be my Valentine?</h2>
+    <button id="yes">Yes 💘</button>
+    <button id="no">No 🙈</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="color:white; text-align:center; padding:30px;">
+            <div class="pulseHeart">💜</div>
+            <h1>I'm so happy you chose YES 💜</h1>
+            <p style="font-size:20px; max-width:600px; margin:auto;">
+            Hey my love, I want to tell you how happy I am that we get to spend this Valentine’s Day together.
+            I love you so much, and I honestly hope you like what I made here for you.
+            <br><br>
+            — Ioni 💜
+            </p>
+            <img src="noi.jpg" class="finalImage">
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
